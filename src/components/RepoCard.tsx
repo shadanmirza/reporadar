@@ -2,8 +2,13 @@ import { Star, GitFork, AlertCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Card from './ui/Card';
 import Badge from './ui/Badge';
+import type { GitHubRepo } from '../types/github';
 
-export default function RepoCard({ repo }) {
+interface RepoCardProps {
+  repo: GitHubRepo;
+}
+
+export default function RepoCard({ repo }: RepoCardProps) {
   const navigate = useNavigate();
   
   return(

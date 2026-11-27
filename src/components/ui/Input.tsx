@@ -1,16 +1,12 @@
-import { forwardRef, useId } from "react";
+import { forwardRef, useId, type InputHTMLAttributes } from "react";
 
-const Input = forwardRef(
-  (
-    {
-      label,
-      error,
-      id,
-      className = "",
-      ...props
-    },
-    ref
-  ) => {
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+  label?: string;
+  error?: string;
+}
+
+const Input = forwardRef<HTMLInputElement, InputProps>(
+  ({ label, error, id, className = "", ...props }, ref) => {
     const generatedId = useId();
     const inputId = id || generatedId;
 
@@ -45,10 +41,7 @@ const Input = forwardRef(
         />
 
         {error && (
-          <p
-            id={`${inputId}-error`}
-            className="mt-1 text-sm text-red-600"
-          >
+          <p id={`${inputId}-error`} className="mt-1 text-sm text-red-600">
             {error}
           </p>
         )}

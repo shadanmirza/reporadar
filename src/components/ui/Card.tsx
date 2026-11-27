@@ -1,10 +1,19 @@
+import type { HTMLAttributes, ReactNode } from "react";
+
+type CardPadding = "none" | "small" | "normal" | "large";
+
+interface CardProps extends HTMLAttributes<HTMLDivElement> {
+  children?: ReactNode;
+  padding?: CardPadding;
+}
+
 export default function Card({
   children,
   className = "",
   padding = "normal",
   ...props
-}) {
-  const paddings = {
+}: CardProps) {
+  const paddings: Record<CardPadding, string> = {
     none: "",
     small: "p-4",
     normal: "p-6",
@@ -19,7 +28,7 @@ export default function Card({
         shadow-sm
         border border-gray-200 dark:border-gray-700
         transition-colors duration-200
-        ${paddings[padding] ?? paddings.normal}
+        ${paddings[padding]}
         ${className}
       `}
       {...props}
