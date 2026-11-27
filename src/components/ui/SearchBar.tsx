@@ -4,9 +4,11 @@ import { Loader2, Search, GitBranch } from "lucide-react";
 import { useDebounce } from "../../hooks/useDebounce";
 import { useSearchRepos } from "../../hooks/useRepository";
 
+interface SearchBarProps {
+  onSelectRepo: (owner: string, repo: string) => void;
+}
 
-
-export default function SearchBar({ onSelectRepo }) {
+export default function SearchBar({ onSelectRepo }: SearchBarProps) {
   const [query, setQuery] = useState("");
 
   // Wait 600ms after user stops typing
@@ -22,7 +24,7 @@ export default function SearchBar({ onSelectRepo }) {
   // console.log("loading:", loading);
   // console.log("error:", error);
 
-  const handleSelect = (owner, repo) => {
+  const handleSelect = (owner: string, repo: string) => {
     onSelectRepo(owner, repo);
     setQuery("");
   };
@@ -78,20 +80,16 @@ export default function SearchBar({ onSelectRepo }) {
       )}
 
       {/* Results Dropdown */}
-      {data?.items?.length > 0 && query && (
+      {data && data.items.length > 0 && debouncedQuery && query === debouncedQuery && (
         <ul className="absolute z-50 w-full mt-2 stagger-children bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
           {data.items.map((repo) => (
             <li
               key={repo.id}
-              onClick={() =>
-                handleSelect(repo.owner.login, repo.name)
-              }
               className="
                 px-4
                 py-3
                 hover:bg-gray-50
                 dark:hover:bg-gray-700
-                cursor-pointer
                 border-b
                 border-gray-100
                 dark:border-gray-700
@@ -99,7 +97,11 @@ export default function SearchBar({ onSelectRepo }) {
                 transition-colors
               "
             >
-              <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => handleSelect(repo.owner.login, repo.name)}
+                className="flex w-full items-center gap-3 text-left"
+              >
                 
                 <img
                   src={repo.owner.avatar_url}
@@ -133,7 +135,7 @@ export default function SearchBar({ onSelectRepo }) {
 
                   </div>
                 </div>
-              </div>
+              </button>
             </li>
           ))}
         </ul>
